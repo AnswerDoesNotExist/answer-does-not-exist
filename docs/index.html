@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A public puzzle whose answer did not exist when it was published. Seeded by a future Bitcoin block.">
+  <title>The Answer Doesn't Exist Yet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="eyebrow">PUBLIC EXPERIMENT · INTERNET VS US</div>
+      <h1>THE ANSWER<br>DOESN'T EXIST YET</h1>
+      <p class="lead">
+        This challenge was published before its seed existed.
+        The seed is the canonical Bitcoin block hash at height <strong>963,400</strong>.
+      </p>
+      <div class="status-card">
+        <div>
+          <span class="label">CHAIN STATUS</span>
+          <strong id="chainStatus">Loading…</strong>
+        </div>
+        <div>
+          <span class="label">CURRENT HEIGHT</span>
+          <strong id="tipHeight">—</strong>
+        </div>
+        <div>
+          <span class="label">BLOCKS TO OPEN</span>
+          <strong id="blocksLeft">—</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <span class="label">THE BOUNTY</span>
+          <h2>Funded by anyone. Free to enter.</h2>
+        </div>
+        <div class="bounty">
+          <strong id="btcBalance">— BTC</strong>
+          <span id="usdBalance">≈ — USD</span>
+        </div>
+      </div>
+      <p>
+        No purchase is required. Contributions are voluntary and do not improve anyone's chance of winning.
+        The first valid public solution wins the confirmed prize pool, minus the Bitcoin network fee.
+      </p>
+      <div class="wallet-box">
+        <img src="bounty-qr.png" alt="Bitcoin bounty address QR code">
+        <div>
+          <span class="label">PUBLIC BITCOIN BOUNTY ADDRESS</span>
+          <code id="btcAddress">bc1qwkmmhuq2pdng8h8h34zf5k7p5g3p9ryv7zx9tm</code>
+          <button id="copyAddress">Copy address</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <span class="label">THE CHALLENGE</span>
+      <h2>Find the path that creates the largest prime.</h2>
+      <div class="rules">
+        <p><strong>Seed B:</strong> the lowercase 64-character block hash at Bitcoin Mainnet height <code>963400</code>, after at least 6 confirmations.</p>
+        <p><code>H1 = SHA256(UTF-8(B)).hexdigest()</code></p>
+        <p><code>H2 = SHA256(UTF-8(H1)).hexdigest()</code></p>
+        <p><code>H3 = SHA256(UTF-8(H2)).hexdigest()</code></p>
+        <p><code>S = B + H1 + H2 + H3</code></p>
+        <p>Take the first 196 hexadecimal characters of <code>S</code> and fill a 14 × 14 grid left-to-right, top-to-bottom.</p>
+        <p>To prevent the fixed destination cell from making every candidate even, deterministically replace the bottom-right cell with <code>ODD[int(original,16) % 8]</code>, where <code>ODD = "13579bdf"</code>.</p>
+        <p>Start at the top-left and reach the bottom-right using exactly 13 moves Right (<code>R</code>) and 13 moves Down (<code>D</code>).</p>
+        <p>Concatenate the 27 visited hexadecimal characters. Interpret the result as an integer.</p>
+        <p><strong>Question:</strong> which valid path produces the largest prime number?</p>
+        <p>There are exactly <strong>10,400,600</strong> valid paths. Any method is allowed: human reasoning, AI, code, CPU, GPU, mathematics.</p>
+        <p>If multiple paths create the same winning number, the canonical winner is the lexicographically smallest path under <code>D &lt; R</code>.</p>
+      </div>
+    </section>
+
+    <section class="panel seed-panel">
+      <span class="label">PUBLIC SEED</span>
+      <h2 id="seedTitle">Not available yet.</h2>
+      <code id="seedHash" class="seed">The block has not reached the required confirmations.</code>
+      <div id="grid" class="grid hidden"></div>
+    </section>
+
+    <section class="panel">
+      <span class="label">HOW TO WIN</span>
+      <h2>Submit a reproducible answer publicly.</h2>
+      <p>Your submission must include:</p>
+      <ul>
+        <li>the 26-character path using only <code>R</code> and <code>D</code>;</li>
+        <li>the resulting 27-character hexadecimal number;</li>
+        <li>its decimal value;</li>
+        <li>code or calculations sufficient to reproduce the result;</li>
+        <li>a rigorous primality verification (SageMath proof mode, PARI/GP, or equivalent).</li>
+      </ul>
+      <p>
+        The first valid submission timestamped in the repository's public Issues wins.
+        The organizer will verify the result independently before payout.
+      </p>
+      <a class="cta" href="../README.md">Read full rules</a>
+    </section>
+
+    <footer>
+      <p>Experiment ID: <code>ADE-963400</code></p>
+      <p>Built to be auditable. The seed, bounty address, rules and submissions are public.</p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
